@@ -1,0 +1,229 @@
+/* ==========================================================================
+   RESPONSIVE DESIGN & MOBILE-FIRST MEDIA QUERIES (320px to 1440px+)
+   ========================================================================== */
+
+/* Laptop & Tablet Screens (max-width: 1024px) */
+@media (max-width: 1024px) {
+  :root {
+    --nav-height: 72px;
+  }
+
+  .nav-container {
+    padding: 0 20px;
+  }
+
+  /* Navigation Collapsible Drawer */
+  .mobile-menu-toggle {
+    display: flex !important;
+  }
+
+  .nav-links {
+    position: fixed;
+    top: var(--nav-height);
+    left: 0;
+    width: 100%;
+    height: calc(100vh - var(--nav-height));
+    background-color: var(--color-surface);
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 32px 24px;
+    gap: 16px;
+    transform: translateX(100%);
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: var(--shadow-lg);
+    z-index: 999;
+    overflow-y: auto;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .nav-links.active {
+    transform: translateX(0);
+  }
+
+  .nav-link {
+    font-size: 1.15rem;
+    width: 100%;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--color-border);
+    color: var(--color-black);
+  }
+
+  .nav-link.active::after {
+    display: none;
+  }
+
+  .nav-cta-group .btn-sm {
+    padding: 8px 16px;
+    font-size: 0.8125rem;
+  }
+
+  /* Grid Layout Adaptations */
+  .understanding-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+
+  .pillars-grid {
+    grid-template-columns: repeat(1, 1fr);
+    gap: 20px;
+  }
+
+  .pyramid-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .strategy-diagram {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+
+  .team-checklist {
+    grid-template-columns: 1fr;
+  }
+
+  .team-checklist-item {
+    grid-column: span 1 !important;
+  }
+
+  .excluded-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Medium Tablet & Mobile Landscape (max-width: 768px) */
+@media (max-width: 768px) {
+  :root {
+    --nav-height: 68px;
+  }
+
+  .section {
+    padding: 64px 0;
+  }
+
+  .section-header {
+    margin-bottom: 40px;
+  }
+
+  .hero-section {
+    padding-top: calc(var(--nav-height) + 32px);
+    padding-bottom: 60px;
+    min-height: auto;
+  }
+
+  .hero-title {
+    font-size: clamp(2.2rem, 8vw, 3.2rem);
+  }
+
+  .hero-subtitle {
+    font-size: 1.05rem;
+    margin-bottom: 32px;
+  }
+
+  .consulting-manifesto-card,
+  .extended-team-box,
+  .positioning-box,
+  .why-paragraphs-box,
+  .investment-card,
+  .philosophy-banner {
+    padding: 32px 20px;
+    border-radius: var(--radius-lg);
+  }
+
+  .platform-section-card {
+    padding: 28px 20px;
+    border-radius: var(--radius-lg);
+  }
+
+  .pillar-list {
+    grid-template-columns: 1fr;
+  }
+
+  /* Timeline Mobile Layout */
+  .workflow-timeline::before {
+    left: 20px;
+  }
+
+  .timeline-row,
+  .timeline-row:nth-child(even) {
+    flex-direction: column;
+    align-items: flex-start;
+    padding-left: 54px;
+    margin-bottom: 24px;
+  }
+
+  .timeline-content {
+    width: 100%;
+    padding: 20px;
+  }
+
+  .timeline-badge {
+    left: 20px;
+  }
+
+  .footer-top {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+}
+
+/* Small Mobile Screens (max-width: 480px) */
+@media (max-width: 480px) {
+  .container {
+    padding: 0 16px;
+  }
+
+  .brand-logo {
+    font-size: 1.05rem;
+    gap: 8px;
+  }
+
+  .brand-logo-img {
+    height: 32px;
+    max-height: 32px;
+  }
+
+  .nav-cta-group .btn-primary {
+    display: none; /* Hide top CTA on small screens to prevent header clutter */
+  }
+
+  .hero-actions {
+    flex-direction: column;
+    width: 100%;
+    gap: 12px;
+  }
+
+  .hero-actions .btn {
+    width: 100%;
+  }
+
+  .understanding-grid,
+  .strategy-diagram,
+  .excluded-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .price-tag {
+    font-size: 3rem;
+  }
+
+  .modal-card {
+    padding: 24px 18px;
+    border-radius: var(--radius-lg);
+  }
+
+  .industry-grid {
+    gap: 8px;
+  }
+
+  .industry-pill {
+    font-size: 0.8125rem;
+    padding: 8px 14px;
+  }
+}
